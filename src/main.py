@@ -8,6 +8,9 @@ from recipe_scrapers import scrape_me
 # also has the downside of not working if the website infrastructure changes.
 from bs4 import BeautifulSoup
 import requests
+import csv
+import re
+import time
 
 
 
@@ -76,7 +79,6 @@ def scrape_all_cuisine_links(link):
         href = a["href"]
         if ("/recipes/" in href and "/world-cuisine/" in href and not 
                 href.endswith("/world-cuisine/")):
-
             name = href.rstrip("/").split("/")[-1].replace("-", " ").title()  
             #This was the logic that tripped me up the most, but essentially it 
             # first removes the trailing backslash, then gets the last value 
@@ -93,3 +95,63 @@ cuisine_link_dictionary = scrape_all_cuisine_links(cuisine_types_listing_page)
 # PAGE OF A CUISINE TYPE i.e. KOREAN OR VIETNAMESE):
 def scrape_all_individual_recipes(link):
     url, response, soup = initial_scrape_structure(link)
+    individual_recipe_links = []
+    for a in soup.find_all("a", href=True):
+        href = a["href"]
+        RECIPE_PATTERNS = re.compile(r"/recipe/\d+/|-recipe-\d+/?$")
+        # The recipe patterns that we noticed below have to first, be treated 
+        # as a string to prevent backslash to be treated as a special command 
+        # character, then it will either contain /recipe/ with one or more 
+        # numbers afterwards then encolved with a backslash. The second type 
+        # (after the or statement) is that it has -recipe- with one or more 
+        # digit after then it may or may not be enclosed at the end with a 
+        # backslash, and we only want to catch the instances in which this 
+        # specific pattern happens at the end of a link, not just randomly. 
+        if RECIPE_PATTERNS.search(href):
+            individual_recipe_links.append(href)
+    return list(dict.fromkeys(individual_recipe_links))
+# This one was the hardest to do because there are 2 recipe website structures, 
+# one with it being nested under a specific "/recipe/" page i.e. "https://www.
+# allrecipes.com/recipe/15323/german-rocks/" and one with recipe inbedded at 
+# the end i.e. "https://www.allrecipes.com/
+# speckbohnen-german-green-beans-with-bacon-recipe-12121807". This means that 
+# we need to extract both types of recipes. After reviewing the csv that was 
+# made from the function below, I realized that there isn't 2 different types 
+# of recipes, but /recipe/ pages just lead to another page with recipes in 
+# there, so this actually makes it easier for us. Though, afer closer 
+# inspection, I realized that /recipe/ does indeed habitat recipe links, but it 
+# is too wide of a catch, so I decided to switch to regex because the /recipe/ 
+# link patterns are always followed by a number, so I switched to that instead 
+# of just using in a["href"]
+
+
+
+def writing_recipes_csv_for_all_cuisines(cuisine_dict, filename="recipes.csv"):
+    with open(filename, "w", newline="", encoding="utf-8") as f:
+        writer = csv.writer(f)
+        writer.writerow(["cuisine", "cuisine_link", "recipe_link"]) # Writing 
+        # initial headers of the csv file
+        for name, cuisine_link in cuisine_dict.items():
+            recipe_links = scrape_all_individual_recipes(cuisine_link)
+            print(f"{name}: {len(recipe_links)} recipes")  
+            for recipe_link in recipe_links:
+                writer.writerow([name, cuisine_link, recipe_link])
+            time.sleep(1)    
+# The syntax of the writing of csv file tripped me up a little as I've never 
+# really tried it before, so I had a lot of help from websites. The first step 
+# was to write the header themselves so that it is actually readable later on, 
+# then we loop through all the cuisine types that we made in the cuisine 
+# dictionary, then we start extracting all the relevant recipe links from each 
+# cuisine by calling the scrape_all_individual_recipes function. After that, we 
+# write the name, cuisine link, and the actual inidividual recipe link. time.
+# sleep is used to prevent overloading the api.
+
+writing_recipes_csv_for_all_cuisines(cuisine_link_dictionary)
+# After reviewing the csv file, it seems to be working, but we don't get that 
+# many recipes since this is just the front page, so future versions should dig 
+# deeper and actually get all recipes or at least a set amount of recipes that 
+# are top rated i.e. top 100 rated recipes for a specific cuisine. 
+
+# After changing the recipe pattern to search by regex, we have much much more 
+# consistent number of recipes of around 65 ish for countries with quite a lot 
+# of recipes, and by observation, everything seems to be in place.
