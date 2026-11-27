@@ -1,5 +1,4 @@
 # LIBRARY IMPORT SECTION:
-from recipe_scrapers import scrape_me
 # I decided to use recipe_scrapers package as it helps me reduce the time 
 # needed to format specific websites for web scrapping and it is probably 
 # a good decision in the long run since I want at least a handful of websites
@@ -13,16 +12,8 @@ import re
 import time
 import pandas as pd
 import json
-from urllib.request import urlopen
 from recipe_scrapers import scrape_html
 from collections import Counter
-import matplotlib.pyplot as plt
-from pathlib import Path
-# Making the root directory as the mise-en-place folder rather than src, so we 
-# can store the graphs very easily into the data folder 
-ROOT = Path(__file__).resolve().parent.parent     
-GRAPH_FOLDER = ROOT / "data" / "graphs"
-GRAPH_FOLDER.mkdir(parents=True, exist_ok=True)
 
 
 
@@ -156,7 +147,7 @@ def writing_recipes_csv_for_all_cuisines(cuisine_dict, filename="recipes.csv"):
 # write the name, cuisine link, and the actual inidividual recipe link. time.
 # sleep is used to prevent overloading the api.
 
-writing_recipes_csv_for_all_cuisines(cuisine_link_dictionary)
+# SKIPPING: writing_recipes_csv_for_all_cuisines(cuisine_link_dictionary)
 # After reviewing the csv file, it seems to be working, but we don't get that 
 # many recipes since this is just the front page, so future versions should dig 
 # deeper and actually get all recipes or at least a set amount of recipes that 
@@ -227,7 +218,7 @@ def writing_recipes_information_into_csv(file, filename = "recipes_full.csv"):
 
 
 recipe_file = pd.read_csv("recipes.csv")
-writing_recipes_information_into_csv(recipe_file)
+# SKIPPING: writing_recipes_information_into_csv(recipe_file)
 
 
 # FINDING MOST COMMON INGREDIENTS IN EACH CUISINE(MAKING DATAFRAME FOR EACH 
@@ -256,9 +247,9 @@ def clean_ingredient_line(line):
 # This function uses the clean_ingredient_line function we made above and we 
 # finally convert it to a python pandas dataframe
 full_recipe_file = pd.read_csv("recipes_full.csv")
-def parsing_ingredients_by_cuisine():
+def parsing_ingredients_by_cuisine(file):
     results = {}
-    for cuisine, group in full_recipe_file.groupby("cuisine"):
+    for cuisine, group in file.groupby("cuisine"):
         counts = Counter()
         for cell in group["ingredients"]:
             names = {clean_ingredient_line(line) for line in json.loads(cell)}
@@ -266,37 +257,18 @@ def parsing_ingredients_by_cuisine():
         results[cuisine] = counts
     return results
 
-# The last part of the graphing is to call a function that gets the top couple 
-# of ingredients of a specific cuisine, then 
-full_ingredient_by_cuisine = parsing_ingredients_by_cuisine()
-def graph_top_ingredients_for_cuisines(dataframe, cuisine_name, top_n):
-    # This gets the target cuisine that we want to graph and we are able to 
-    # extract both the ingredient itself and the counts. The final step is to 
-    # actuall graph, as mentioned above. I decided to opt for a bar chart as it 
-    # will best reflect our data since we just want how commonly occuring it 
-    # is, where, a pie chart will add up to 100% and not contribute to visual 
-    # significance.
-    top = full_ingredient_by_cuisine[cuisine_name].most_common(top_n)
-    names = [ingredient for ingredient, count in top]
-    counts = [count for ingredient, count in top]
 
-    fig, ax = plt.subplots(figsize=(15, 5)) 
-    ax.bar(names, counts, width=0.8)
-    ax.set_xlabel("Ingredient name") # Setting xlabel appropiately
-    ax.set_ylabel("Number of recipes containing the ingredient from AllRecipes") # Setting ylabel appropiately
-    title = f"Top {top_n} ingredients in {cuisine_name} recipes"
-    ax.set_title(title) # 
-    ax.set_ylim(bottom = 0) # Changing the padding at the bottom of matplotlib plot to be 0
-    plt.tight_layout()
-    ax.grid(alpha=0.3) 
-    top_number = f"top_{top_n}_ingredients.png"
-    filename = cuisine_name.lower().replace(" ", "_") + top_number
-    fig.savefig(GRAPH_FOLDER / filename, dpi = 150)
+# Before this next file version I am going to commit to the repo, we would save 
+# each individual graph for all countries, though this has the constraint of 
+# not being always up to date and having to be manually run everytime we want 
+# to see the graphs. It also requires manually locating the files in the data 
+# folder, which is bad if I want real users to use it. The last part is that it 
+# also removes the interactibility of changing the number of top ingredients 
+# and easily seeing list of all available cuisines.
 
-
-
-# Finally, we loop through all cuisines and graph their top 10 recipe 
-# ingredients as showed up in allrecipes
-all_cuisine_names = pd.read_csv("recipes.csv", usecols=["cuisine"])["cuisine"].drop_duplicates().values.tolist()
-for cuisine_name in all_cuisine_names:
-    graph_top_ingredients_for_cuisines(full_ingredient_by_cuisine, cuisine_name, 10)
+def loading_ingredient_data():
+    full_recipe_file = pd.read_csv("recipes_full.csv")
+    ingredients_by_cuisine = parsing_ingredients_by_cuisine(full_recipe_file)
+    recipe_counts = full_recipe_file.groupby("cuisine").size().to_dict()
+    all_cuisine_names = pd.read_csv("recipes.csv", usecols=["cuisine"])["cuisine"].drop_duplicates().values.tolist()
+    return ingredients_by_cuisine, recipe_counts, all_cuisine_names
