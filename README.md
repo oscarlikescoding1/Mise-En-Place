@@ -10,8 +10,8 @@ I want to build a program that not only scrapes high-quality recipe websites, bu
 ## Eisenhower Matrix:
 |                    | **Urgent** | **Not Urgent** |
 |    --------------  |   ------   |   ----------   |
-| **Important** | <ul><li>Scrape at least one website for recipes</li><li>Obtain key information like ingredients from the website </li><li>Answer: "what are the most common ingredients in a cuisine type?"</li></ul> | <ul><li>Cost estimator that takes info from linked google sheet with available pantry ingredients</li><li>Multiple website sources and reliability weighting score for each website</li><li>A simple web interface</li></ul>|
-| **Not Important** | <ul><li>HTML parsing using beautiful soup</li><li>Ingredient parsing</li><li>Unit conversions</li><li>Visualization using matplotlib</li></ul> | <ul><li>Scrapping multiple recipe websites at first</li><li>Nutrition analysis</li><li>Cuisine type classification</li></ul> |
+| **Important** | <ul><li>Scrape at least one website for recipes</li><li>Obtain key information like ingredients from the website </li><li>Answer: "what are the most common ingredients in a cuisine type?"</li></ul> | <ul><li>Linked pantry sheets that allows recipe selection based on ingredients already met</li><li>Cuisine type classification</li><li>A simple web interface</li></ul>|
+| **Not Important** | <ul><li>HTML parsing using beautiful soup</li><li>Ingredient parsing</li><li>Unit conversions</li><li>Visualization using matplotlib</li></ul> | <ul><li>Scrapping multiple recipe websites at first</li><li>Nutrition analysis</li><li>Cost estimation by ingredients unmet</li><li>Multiple recipe websites and reliability index score for each</li></ul> |
 
 ## Technical Stack (Libraries, commands, languages, external tools etc. I plan to use):
 - Python
