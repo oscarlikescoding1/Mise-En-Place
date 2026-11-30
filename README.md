@@ -30,5 +30,5 @@ I want to build a program that not only scrapes high-quality recipe websites, bu
 8. Display basics on a simple web interface
 9. Write the README and clean up
 
-###Youtube Walkthrough:
+## Youtube Walkthrough:
 https://youtu.be/VJvPMu9-CuI
