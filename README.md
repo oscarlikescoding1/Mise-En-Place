@@ -15,7 +15,8 @@ I want to build a program that not only scrapes high-quality recipe websites, bu
 
 ## Technical Stack (Libraries, commands, languages, external tools etc. I plan to use):
 - Python
-- Pandas, Numpy, Recipe-scrapers which builds off beautiful soup, matplotlib, seaborn, ingredients-parser-nlp, rapid fuzz
+- Uses recipe-scrapers which builds off of beautiful soup, Pandas, streamlit, matplotlib, requests, csv
+- Future features will use libraries like numpy, rapid fuzz, and ingredients-parser-nlp, and seaborn
 - Raw recipes will be saved as json then everything stored into a csv file
 - I will be pulling recipes from public recipe websites, I will be checking the specific website’s policies on web scraping then using recipe-scrapers to read it
 
@@ -28,7 +29,8 @@ I want to build a program that not only scrapes high-quality recipe websites, bu
 6. Build the cleaned dataset into a csv
 7. Answer first question of cuisine type and ingredient rate of occurrence
 8. Display basics on a simple web interface
-9. Write the README and clean up
+9. Implement pantry and integrated sort by pantry ingredient met feature for recipe display
+10. Write the README and clean up
 
 ## Youtube Walkthrough:
 https://youtu.be/VJvPMu9-CuI
