@@ -1,3 +1,7 @@
 ingredient_name,quantity,location,category,date_added,best_by,notes
-Hello,2,Snack Cupboard,Spices & Herbs,2026-10-28,2026-11-11,Nothing
-Something else,,,,,,
+ Beef,2,Fridge,Meat & Seafood,2026-10-28,2026-11-11,Nothing
+Corn,,,,,,
+Tomato,1,Fridge,Fresh Produce,2026-11-29,,
+sour cream,,,,,,
+pasta,,,,,,
+black pepper,,,,,,

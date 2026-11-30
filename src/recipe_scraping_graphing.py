@@ -14,7 +14,7 @@ import pandas as pd
 import json
 from recipe_scrapers import scrape_html
 from collections import Counter
-
+from rapidfuzz import fuzz
 
 
 # JUSTIFYING TEST RECIPE WEBSITE:
@@ -188,7 +188,9 @@ def extract_individual_recipe_information(recipe_link):
     # going to keep the most relevant like description so it is easy to 
     # visualize on a website, ingredients, and yielding.
     return {
+        "title": safe(scraper.title),
         "description": safe(scraper.description),
+        "image": safe(scraper.image),
         "total_time": safe(scraper.total_time),
         "yields": safe(scraper.yields),
         "instructions": safe(scraper.instructions),
@@ -199,7 +201,7 @@ def extract_individual_recipe_information(recipe_link):
 def writing_recipes_information_into_csv(file, filename = "recipes_full.csv"):
     with open(filename, "w", newline="", encoding="utf-8") as f:
         writer = csv.writer(f)
-        writer.writerow(["cuisine", "cuisine_link", "recipe_link", "description", "total_time", "yields", "instructions", "ingredients"]) 
+        writer.writerow(["cuisine", "cuisine_link", "recipe_link", "title", "description","image", "total_time", "yields", "instructions", "ingredients"]) 
         # Taking the same approach of writing as above, but this time we use 
         # itertuples becasue there are just so many elements and using a pandas 
         # dataframe to read into a csv file is very easy and there shouldn't be 
@@ -210,15 +212,16 @@ def writing_recipes_information_into_csv(file, filename = "recipes_full.csv"):
             except Exception as e:
                 print("failed:", row.recipe_link, e)
                 continue
-            writer.writerow([row.cuisine, row.cuisine_link, row.recipe_link,
-                             info["description"], info["total_time"], info["yields"], info["instructions"], info["ingredients"]])
+            writer.writerow([row.cuisine, row.cuisine_link, row.recipe_link,    
+                             info["title"], info["description"],
+                             info["image"], info["total_time"], info["yields"], info["instructions"], info["ingredients"]])
             print("Success! ", row)
             f.flush() # Prevents losing all written progress by flushing.
             time.sleep(2)
 
 
 recipe_file = pd.read_csv("recipes.csv")
-# SKIPPING: writing_recipes_information_into_csv(recipe_file)
+#SKIPPING: writing_recipes_information_into_csv(recipe_file)
 
 
 # FINDING MOST COMMON INGREDIENTS IN EACH CUISINE(MAKING DATAFRAME FOR EACH 
@@ -243,6 +246,9 @@ def clean_ingredient_line(line):
     words = [w for w in s.split() if w not in UNITS and w not in FILLER_WORDS and w not in OTHER_WORDS] 
     # Get all words that are not filler words
     return " ".join(words).strip() # Combing the remaining words found in words
+
+def combine_similar_ingredients(lines):
+    print("")
 
 # This function uses the clean_ingredient_line function we made above and we 
 # finally convert it to a python pandas dataframe
@@ -271,4 +277,5 @@ def loading_ingredient_data():
     ingredients_by_cuisine = parsing_ingredients_by_cuisine(full_recipe_file)
     recipe_counts = full_recipe_file.groupby("cuisine").size().to_dict()
     all_cuisine_names = pd.read_csv("recipes.csv", usecols=["cuisine"])["cuisine"].drop_duplicates().values.tolist()
-    return ingredients_by_cuisine, recipe_counts, all_cuisine_names
+    return full_recipe_file, ingredients_by_cuisine, recipe_counts, all_cuisine_names
+
