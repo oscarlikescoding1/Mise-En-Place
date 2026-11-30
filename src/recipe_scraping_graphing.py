@@ -147,7 +147,7 @@ def writing_recipes_csv_for_all_cuisines(cuisine_dict, filename="recipes.csv"):
 # write the name, cuisine link, and the actual inidividual recipe link. time.
 # sleep is used to prevent overloading the api.
 
-writing_recipes_csv_for_all_cuisines(cuisine_link_dictionary)
+# SKIPPING: writing_recipes_csv_for_all_cuisines(cuisine_link_dictionary)
 # After reviewing the csv file, it seems to be working, but we don't get that 
 # many recipes since this is just the front page, so future versions should dig 
 # deeper and actually get all recipes or at least a set amount of recipes that 
@@ -221,7 +221,7 @@ def writing_recipes_information_into_csv(file, filename = "recipes_full.csv"):
 
 
 recipe_file = pd.read_csv("recipes.csv")
-writing_recipes_information_into_csv(recipe_file)
+# SKIPPING: writing_recipes_information_into_csv(recipe_file)
 
 
 # FINDING MOST COMMON INGREDIENTS IN EACH CUISINE(MAKING DATAFRAME FOR EACH 

@@ -78,7 +78,7 @@ def load_pantry():
     return df
     
 def pantry_pattern(pantry_df):
-    names = {str(n).strip().lower() for n in pantry_df["ingredient_name"].dropna()}
+    names = {str(n).strip().lower() for n in pantry_df["ingredient_name"].dropna() if str(n).strip()}
     if not names:
         return None
 
@@ -197,7 +197,7 @@ with tab2:
     # and probably even incorporate things like concurrency, as learned in the 
     # labs.
     user_entry = st.data_editor(st.session_state.pantry,
-             num_rows="dynamic",          # lets users add and delete rows
+             num_rows="dynamic", # lets users add and delete rows
              hide_index = True,
              key = "pantry_editor",
              column_config = {

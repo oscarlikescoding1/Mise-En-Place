@@ -1,7 +1,4 @@
 ingredient_name,quantity,location,category,date_added,best_by,notes
- Beef,2,Fridge,Meat & Seafood,2026-10-28,2026-11-11,Nothing
-Corn,,,,,,
-Tomato,1,Fridge,Fresh Produce,2026-11-29,,
-sour cream,,,,,,
-pasta,,,,,,
-black pepper,,,,,,
+cornstarch,,,,,,
+soy sauce,,,,,,
+water,1,Fridge,,,,
