@@ -147,7 +147,7 @@ def writing_recipes_csv_for_all_cuisines(cuisine_dict, filename="recipes.csv"):
 # write the name, cuisine link, and the actual inidividual recipe link. time.
 # sleep is used to prevent overloading the api.
 
-# SKIPPING: writing_recipes_csv_for_all_cuisines(cuisine_link_dictionary)
+writing_recipes_csv_for_all_cuisines(cuisine_link_dictionary)
 # After reviewing the csv file, it seems to be working, but we don't get that 
 # many recipes since this is just the front page, so future versions should dig 
 # deeper and actually get all recipes or at least a set amount of recipes that 
@@ -221,7 +221,7 @@ def writing_recipes_information_into_csv(file, filename = "recipes_full.csv"):
 
 
 recipe_file = pd.read_csv("recipes.csv")
-#SKIPPING: writing_recipes_information_into_csv(recipe_file)
+writing_recipes_information_into_csv(recipe_file)
 
 
 # FINDING MOST COMMON INGREDIENTS IN EACH CUISINE(MAKING DATAFRAME FOR EACH 
@@ -246,9 +246,6 @@ def clean_ingredient_line(line):
     words = [w for w in s.split() if w not in UNITS and w not in FILLER_WORDS and w not in OTHER_WORDS] 
     # Get all words that are not filler words
     return " ".join(words).strip() # Combing the remaining words found in words
-
-def combine_similar_ingredients(lines):
-    print("")
 
 # This function uses the clean_ingredient_line function we made above and we 
 # finally convert it to a python pandas dataframe
